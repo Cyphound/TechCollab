@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  TechCollab — Claymorphism design tokens                            */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Pastel surfaces (no pure white / pure black) */
+  --color-canvas: #e7e8f6;
+  --color-canvas-2: #ecedf9;
+  --color-surface: #f1f2fc;
+  --color-surface-2: #e9eaf7;
+
+  /* Brand + accents */
+  --color-violet: #7b72e0;
+  --color-violet-deep: #665bd4;
+  --color-mint: #6fd7b3;
+  --color-peach: #ffb492;
+  --color-blush: #ff97b1;
+  --color-sky: #7cc4f0;
+  --color-sun: #ffd27a;
+
+  /* Text (soft, never pure black) */
+  --color-ink: #433f68;
+  --color-muted: #837fa6;
+
+  /* Rounded corners — clay is very round */
+  --radius-clay-sm: 1.1rem;
+  --radius-clay: 1.9rem;
+  --radius-clay-lg: 2.75rem;
+
+  --font-sans: var(--font-geist-sans);
+}
+
+/* Reserva siempre el espacio de la barra de scroll para que el contenido
+   centrado no salte horizontalmente cuando el alto de la pagina cambia
+   (p. ej. al pasar de login a registro). */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Clay relief system                                                 */
+/*  Light highlight top-left + dark shadow bottom-right + inner puff   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .clay {
+    box-shadow:
+      -7px -7px 16px rgba(255, 255, 255, 0.9),
+      9px 10px 22px rgba(120, 110, 175, 0.32),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.65),
+      inset -3px -3px 8px rgba(120, 110, 175, 0.16);
+  }
+
+  .clay-sm {
+    box-shadow:
+      -4px -4px 9px rgba(255, 255, 255, 0.85),
+      5px 6px 13px rgba(120, 110, 175, 0.30),
+      inset 1px 1px 3px rgba(255, 255, 255, 0.6),
+      inset -2px -2px 5px rgba(120, 110, 175, 0.14);
+  }
+
+  /* Pressed / carved-in look — used for inputs & active states */
+  .clay-inset {
+    box-shadow:
+      inset 5px 5px 11px rgba(120, 110, 175, 0.30),
+      inset -5px -5px 11px rgba(255, 255, 255, 0.9);
+  }
+
+  /* Colored clay elements keep the puffy inner highlight but drop the
+     white outer glow so the color stays saturated. */
+  .clay-color {
+    box-shadow:
+      4px 6px 16px rgba(90, 80, 150, 0.35),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.45),
+      inset -3px -4px 9px rgba(60, 45, 110, 0.28);
+  }
+
+  .clay-color-sm {
+    box-shadow:
+      3px 4px 10px rgba(90, 80, 150, 0.30),
+      inset 1px 1px 4px rgba(255, 255, 255, 0.45),
+      inset -2px -3px 7px rgba(60, 45, 110, 0.25);
+  }
+}
+
+/* Soft scrollbar to match the aesthetic */
+* {
+  scrollbar-color: var(--color-violet) transparent;
+}
